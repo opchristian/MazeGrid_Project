@@ -67,4 +67,6 @@ flowchart TD
     O --> C
 ```
 
+This system design shows how the maze search project is organized around a shared abstract search class. DFS, BFS, and A* each extend the base search behavior but use different data structures to decide which cell to explore next. As the search moves through valid neighboring cells, each cell stores a reference to the previous cell, allowing the program to trace backward and reconstruct the final path once the target is reached.
+
 *CS231 — Maze grid search. Course starter code may appear in display-related files; see individual source headers for authorship.*
