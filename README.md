@@ -15,6 +15,38 @@ The maze is modeled as a **two-dimensional grid of `Cell` objects**. Each cell k
 
 The grid is treated as an **implicit graph**: neighbors are the four orthogonal adjacent cells that are not walls. Search algorithms **expand** from a start cell toward a target by repeatedly dequeuing the next cell to visit, examining neighbors, and **recording discovery** via the previous-cell link. When the target is reached, the program **walks backward** along those links to **reconstruct** the route from start to goal. An optional Swing display paints the maze, the exploration trail, and the final path so you can see how each algorithm behaves.
 
+## How to Run
+
+Make sure **Java** (JDK 8 or newer) is installed on your computer. Verify with `java -version` and `javac -version`.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/opchristian/MazeGrid_Project.git
+cd MazeGrid_Project
+```
+
+*(If you already have the project locally, open a terminal in the folder that contains the `.java` files.)*
+
+### 2. Compile
+
+```bash
+javac *.java
+```
+
+### 3. Run
+
+From the same directory:
+
+| Command | What it does |
+|--------|----------------|
+| `java MazeExploration` | Prints experiment output (densities, paths, cells explored) |
+| `java SearchTests` | Runs the bundled search checks |
+| `java Maze` | Sample maze printed to the console |
+| `java HeapTests` | Heap / priority-queue tests |
+
+**Swing visualization** needs a graphical desktop. Call `search(start, target, true, delayMs)` on any searcher (for example in a small `main` you add) so `AbstractMazeSearch` opens `MazeSearchDisplay` and steps with the given delay in milliseconds.
+
 ## Algorithms Implemented
 
 - **Depth-First Search (DFS)** — Uses a **last-in, first-out** discipline (stack). It pushes deep along one direction before **backtracking**, which can yield long, winding paths but fully explores branches in a depth-priority order on finite grids.
